@@ -1,0 +1,100 @@
+version: "v0.4"
+project:
+  name: Exponentially many independent positive solutions of the eight-term unit equation
+  description: >-
+    For every sufficiently large integer r, one multiplicative group of positive
+    real numbers isomorphic to the free abelian group of rank r contains more
+    than 1.31^r distinct eight-element sets summing to one. For arbitrarily
+    large ranks the base can be raised to 1.655. The corresponding ordered
+    counts exceed 1.31001^r and 1.6553^r. In each solution the entries are
+    linearly independent over the rationals and multiplicatively independent.
+    The group lies in the image of one number field of degree at most 2r
+    under a real embedding. The proof uses a weighted Fourier moment and
+    a choice of prime ideals in adjacent fields of a tower.
+  authors: [spiderduckpig]
+  responsible_maintainers: [spiderduckpig]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11D72, 11R27, 11R37]
+sources:
+  - title: Independent positive solutions of the eight-term unit equation in prescribed rank
+    type: original-proof
+    relationship: other
+    location: EightSolution.lean
+    note: >-
+      This project presents the two explicit eight-term bounds. The proof
+      controls the loss from discarding dependent tuples and uses nested
+      fields to cover every sufficiently large rank. See PROOF.md.
+  - title: Linear equations in variables which lie in a multiplicative group
+    authors: [J.-H. Evertse, H. P. Schlickewei, W. M. Schmidt]
+    type: paper
+    relationship: background
+    id: https://arxiv.org/abs/math/0409604
+    note: >-
+      Theorem 1.1 gives an exponential upper bound for fixed arity.
+      For the eighth power of our common group their rank parameter is 8r.
+  - title: The sum-product conjecture is false for real numbers
+    authors: [Thomas F. Bloom, Will Sawin, Carl Schildkraut, Dmitrii Zhelezov]
+    type: paper
+    relationship: background
+    id: https://arxiv.org/abs/2605.28781
+    note: >-
+      Theorems 1.5 and 6.2 give exponential growth for sufficiently many
+      summands. We also divide by a common sum. Our estimates for eight
+      summands use weighted moments, uniform rank selection and two
+      independence conditions.
+  - title: "Breaking the Exponential Barrier for Unit Equations and Toric Mordell-Lang: Iterated Sumsets Are Near-Maximal"
+    authors: [Dave Goel]
+    type: paper
+    relationship: background
+    id: https://hexagonmath.org/pdf/2612.01634v1
+    note: >-
+      Question 8.1 asks about subexponential bounds independent of the
+      field degree for small fixed numbers of variables. See the README
+      for the rank conversion in dimension eight.
+related_formalizations:
+  - id: https://github.com/spiderduckpig/planar-unit-distances/tree/ebe024885fc9738ee557f8dbb6fa5f9f7f8aab85
+    relationship: builds-on
+    note: >-
+      The pinned Lake dependency supplies the field tower, prime counts,
+      ideal lattices and analytic estimates. We use its arithmetic directly.
+      The eight-term proof is in PositiveUnits.
+  - id: https://github.com/enaslund/unit-distance-bound-0.0427/tree/b43f0c5bfd7a3276597c6a47ad99b9e5b8d3d21f/lean
+    relationship: builds-on
+    note: >-
+      Eric Naslund's arithmetic development underlies the planar project.
+      It supplies fixed fields, prime ideals and analytic infrastructure
+      through that dependency.
+  - id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis
+    relationship: builds-on
+    note: >-
+      PositiveUnits.Line instantiates the port of the critical-line
+      theorem in the planar project. The proof is in the dependency graph.
+  - id: https://github.com/mathlib-initiative/sum_product/tree/80e4127a67742659d521466204c6d2d7e0ca2b3f
+    relationship: builds-on
+    note: >-
+      The planar dependency includes ports of the Formal Frontier Team's
+      Poisson summation, ideal series and trace duality results through
+      Naslund's project.
+  - id: https://github.com/CBirkbeck/AINTLIB/tree/a302aeacd86053f9d5f991fbbf664e1cc1051d08
+    relationship: builds-on
+    note: >-
+      The port in the planar dependency supplies the completed zeta
+      function and Mellin and theta identities.
+  - id: https://github.com/n-yamaguchi-0729/SawinTotallyRealTowers/tree/3a455e1aa9140dbbe7b7d68f508392a69c86d0f4
+    relationship: builds-on
+    note: >-
+      Naganori Yamaguchi's cohomology and profinite group results are
+      used by the field tower through the planar dependency.
+  - id: https://github.com/alejandrozu/RiemannHypothesis-Formalization/tree/753938937e624d1c8bbe4c208517660a672d1b8e
+    relationship: builds-on
+    note: >-
+      The planar dependency uses the port of the entire-function
+      and canonical-product results.
+automation:
+  methods:
+    - method: agent
+      tool_setup: This was a human-AI collaboration.
+review:
+  status: self-assessed

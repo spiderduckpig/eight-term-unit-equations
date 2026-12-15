@@ -1,0 +1,14 @@
+{
+  "challenge_module": "EightChallenge",
+  "solution_module": "EightSolution",
+  "theorem_names": [
+    "EightTermUnits.all_large_ranks",
+    "EightTermUnits.arbitrarily_large_ranks"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
